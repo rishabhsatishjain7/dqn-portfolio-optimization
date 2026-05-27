@@ -11,7 +11,7 @@ A Deep Q-Network (DQN) agent trained to optimize a 10-asset multi-market equity 
 | Equal Weighted | 1.683 | 2.294 | 26.13% | -9.64% | 12.55% |
 | Markowitz (MPT) | 0.203 | 0.166 | 7.17% | -11.75% | 10.68% |
 
-The DQN agent achieves the **highest Sharpe ratio (2.151)** and **lowest volatility (10.96%)** across all strategies, outperforming passive and classical portfolio construction methods on risk-adjusted returns.
+The DQN agent achieves the **highest Sharpe ratio (2.151) and lowest volatility (10.96%)** across all strategies, with comparable absolute returns to passive benchmarks on risk-adjusted performance.
 
 ![Portfolio Results](results/portfolio_results.png)
 
@@ -33,11 +33,7 @@ The DQN agent achieves the **highest Sharpe ratio (2.151)** and **lowest volatil
 - Price position: 252-day min-max normalised price
 
 ### Reward Function
-A composite Sortino-Calmar reward with drawdown penalty and action diversity penalty:
-```
-reward = 0.6 × Sharpe × 0.1 + 0.4 × Sortino × 0.1 + drawdown_penalty + inactivity_penalty
-```
-Clipped to ±1.0.
+A composite reward combining rolling Sharpe and Sortino ratio estimates with a drawdown penalty and inactivity penalty, clipped to ±1.0.
 
 ### Model Architecture
 - **Algorithm**: DQN (Stable Baselines3)
@@ -95,7 +91,7 @@ Trained on Kaggle (T4 × 2 GPU):
 
 ## Caveats
 
-- Results are on **held-out test data** (2023–2024), not seen during training
+- Results are on held-out test data (Mar 2023 – Dec 2024), not seen during training
 - Past performance does not guarantee future results
 - Transaction costs (0.1%) are modelled but slippage is not
 - This is a research project, not financial advice
