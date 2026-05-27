@@ -1,0 +1,5 @@
+Strategy,Annualized Return (%),Sharpe Ratio,Sortino Ratio,Calmar Ratio,Max Drawdown (%),Volatility (%),Win Rate (%),Final Value ($)
+Buy & Hold,29.63,1.838,2.57,3.002,-9.87,13.4,57.82,154440.99
+Equal Weighted,26.13,1.683,2.294,2.71,-9.64,12.55,55.69,147508.14
+Markowitz (MPT),7.17,0.203,0.166,0.61,-11.75,10.68,22.75,112293.07
+DQN Agent,28.58,2.151,2.731,2.677,-10.68,10.96,50.24,152339.92

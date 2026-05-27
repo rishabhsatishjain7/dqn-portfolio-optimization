@@ -12,14 +12,14 @@ env/
 
 # Data (too large / fetched at runtime via yfinance)
 data/
-*.csv
+# *.csv
 
 # Model weights — tracked via Git LFS or excluded
 # Uncomment the line below if you do NOT want to commit model weights:
 # models/
 
-# Results (generated at runtime)
-results/
+# Results
+# Results/
 
 # macOS
 .DS_Store
